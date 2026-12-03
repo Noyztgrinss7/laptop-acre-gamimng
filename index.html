@@ -1,0 +1,1858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acer Nitro | Pure Zero-Compromise Gaming</title>
+    <meta name="description" content="Experience the raw, hyper-cooled power of the Acer Nitro Gaming Laptop. Desktop-grade RTX performance, zero compromise.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&family=Inter:wght@400;500;600&family=Manrope:wght@400;500;700&family=Galada&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style>
+        :root {
+            --bg-color: #0a0a0a;
+            --text-color: #ffffff;
+            --accent-color: #ffffff;
+            --muted-color: rgba(255, 255, 255, 0.7);
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --font-main: 'Inter', sans-serif;
+            --font-heading: 'Galada', cursive;
+
+            /* Dynamic Background Variables */
+            --bg-inner: #0b8a78;
+            --bg-mid: #044e3b;
+            --bg-outer: #011411;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: radial-gradient(circle at center, var(--bg-inner) 0%, var(--bg-mid) 50%, var(--bg-outer) 100%);
+            color: var(--text-color);
+            font-family: var(--font-main);
+            overflow: hidden; /* Remove scroll */
+            height: 100vh;
+            transition: background 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+            user-select: none;
+        }
+
+        body.blue-theme {
+            --bg-inner: #0b4f8a;
+            --bg-mid: #04294e;
+            --bg-outer: #010c14;
+        }
+
+        /* 1. Rising Particles Container */
+        #bubbles-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .bubble-img {
+            position: absolute;
+            pointer-events: none;
+        }
+
+        @keyframes floatUpImg {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 0.4; }
+            90% { opacity: 0.4; }
+            100% {
+                transform: translateY(-110vh) translateX(30px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* 2. Header (Glass Nav) */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem 4%;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-weight: 700;
+            font-size: 1.35rem;
+            font-family: var(--font-heading);
+            letter-spacing: 0.02em;
+        }
+
+        .nav {
+            display: flex;
+            gap: 0.5rem;
+            background: var(--glass-bg);
+            padding: 0.4rem;
+            border-radius: 100px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .nav.glass {
+            position: relative;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1), inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .nav-item {
+            font-family: 'Manrope', sans-serif;
+            color: var(--muted-color);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            padding: 0.5rem 1.2rem;
+            border-radius: 100px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            background: #fbcfe8;
+            color: #011d17;
+        }
+
+        .contact-btn {
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            padding: 0.9rem 2rem;
+            border-radius: 100px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: none;
+            font-family: var(--font-main);
+        }
+
+        .contact-btn:hover {
+            background: rgba(0, 0, 0, 0.7);
+            transform: translateY(-2px);
+            box-shadow: none;
+        }
+
+        /* 3. Hero */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 4%;
+            padding-top: 5rem;
+        }
+
+        .hero-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: stretch; /* Stretch columns to full height */
+            width: 100%;
+            max-width: 100%;
+            padding: 0;
+            height: 100%;
+            position: relative;
+        }
+
+        /* Typography */
+        .main-title,
+        .side-title {
+            font-family: var(--font-heading);
+            font-size: clamp(5rem, 10vw, 12rem);
+            line-height: 0.8;
+            font-weight: 400;
+            text-transform: none;
+            white-space: nowrap;
+            color: white;
+            letter-spacing: normal;
+        }
+
+        .outline {
+            color: var(--text-color);
+        }
+
+        /* 3a. Far-background floating blades / cooling fins */
+        .leaves-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1; /* Even further behind */
+            transition: transform 0.1s ease-out;
+        }
+
+        .leaf {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            pointer-events: none;
+            z-index: -1;
+            filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.2));
+        }
+
+        .leaf canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .l1 { top: 10%; left: 15%; }
+        .l2 { top: 40%; left: 80%; width: 140px; height: 140px; opacity: 0.4; }
+        .l3 { top: 70%; left: 75%; width: 80px; height: 80px; }
+        .l4 { top: 85%; left: 20%; width: 120px; height: 120px; opacity: 0.3; }
+
+        /* 3b. Left column */
+        .hero-left {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            padding: 6rem 0;
+            gap: 2rem;
+            z-index: 100;
+            pointer-events: none;
+        }
+
+        .hero-left .cta-group,
+        .hero-left .award-badge {
+            pointer-events: auto;
+        }
+
+        @keyframes fadeInEntry {
+            to { opacity: 1; transform: none; }
+        }
+
+        .description {
+            color: var(--muted-color);
+            font-size: 1.1rem;
+            line-height: 1.6;
+            max-width: 410px;
+        }
+
+        .primary-btn {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            padding: 0.4rem 0.4rem 0.4rem 1.5rem;
+            border-radius: 100px;
+            font-weight: 700;
+            cursor: pointer;
+            width: fit-content;
+            transition: all 0.3s ease;
+            box-shadow: none;
+            font-family: var(--font-main);
+            font-size: 0.95rem;
+        }
+
+        .primary-btn:hover {
+            background: rgba(0, 0, 0, 0.7);
+            transform: translateY(-3px);
+            box-shadow: none;
+        }
+
+        .plus-icon {
+            background: #fbcfe8;
+            color: #011d17;
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 1.4rem;
+            font-weight: 900;
+            line-height: 1;
+            padding-bottom: 2px; /* Compensate for baseline shift */
+            border: none;
+        }
+
+        .award-badge {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: auto; /* Push to bottom */
+        }
+
+        .award-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .award-text { display: flex; flex-direction: column; }
+        .award-title { font-size: 0.7rem; letter-spacing: 0.1em; color: var(--muted-color); }
+        .award-subtitle { font-size: 0.85rem; font-weight: 600; }
+
+        /* 3c & 3e. Floating 3D Hardware Particles (BG & FG) */
+        .berries-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 110; /* Above text (100) and laptop (50/1) */
+            transition: transform 0.1s ease-out;
+        }
+
+        .berries-container-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0; /* Behind everything */
+            transition: transform 0.1s ease-out;
+        }
+
+        .berry {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            outline: none;
+            filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.35));
+            transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .berry canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .berry.no-animation { animation: none !important; }
+
+        .b1 { top: 25%; left: 30%; width: 220px; height: 220px; }
+        .b2 { top: 60%; left: 42%; width: 100px; height: 100px; }
+        .b3 { top: 30%; left: 62%; width: 250px; height: 250px; }
+        .b4 { top: 15%; left: 48%; width: 140px; height: 140px; }
+        .b5 { top: 75%; left: 20%; width: 120px; height: 120px; }
+        .b6 { top: 45%; left: 75%; width: 180px; height: 180px; }
+        .b7 { top: 15%; left: 40%; width: 80px; height: 80px; opacity: 0.7; }
+        .b8 { top: 50%; left: 55%; width: 70px; height: 70px; opacity: 0.6; }
+        .b9 { top: 80%; left: 35%; width: 75px; height: 75px; opacity: 0.7; }
+
+        /* 3d. Center 3D Laptop */
+        .hero-center {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            opacity: 0;
+            animation: fadeIn 1.5s ease-out 0.3s forwards, float 6s ease-in-out infinite;
+            pointer-events: none;
+            background: radial-gradient(circle at center, rgba(16, 185, 129, 0.1) 0%, transparent 70%);
+            transition: background 1.2s ease;
+        }
+
+        body.blue-theme .hero-center {
+            background: radial-gradient(circle at center, rgba(56, 189, 248, 0.12) 0%, transparent 70%);
+        }
+
+        @keyframes fadeIn { to { opacity: 1; } }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .main-product-3d {
+            width: 80vw;
+            height: 80vh;
+            outline: none;
+            z-index: 1;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(8deg);
+            pointer-events: auto;
+            cursor: grab;
+        }
+
+        .main-product-3d:active {
+            cursor: grabbing;
+        }
+
+        /* 3f. Right column (Model Carousel + Side Title) */
+        .hero-right {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: flex-end;
+            text-align: right;
+            height: 100%;
+            padding: 6rem 0;
+            z-index: 100;
+            width: 450px;
+            pointer-events: none;
+        }
+
+        @keyframes fadeInLeft {
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .product-carousel {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            align-items: flex-end;
+            pointer-events: auto; /* Enable interaction */
+        }
+
+        .carousel-cards { display: flex; gap: 1rem; }
+
+        .card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            padding: 1rem;
+            padding-top: 5rem;
+            border-radius: 28px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            width: 140px;
+            position: relative;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            text-align: center;
+        }
+
+        .card:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+
+        .card.active {
+            border-color: #fbcfe8;
+            border-width: 1px;
+            background: var(--glass-bg);
+            box-shadow: none;
+        }
+
+        .card img {
+            width: 148px;
+            height: auto;
+            margin-top: -8rem;
+            filter: drop-shadow(0 20px 35px rgba(0, 0, 0, 0.5));
+            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+            display: block;
+            will-change: transform;
+            pointer-events: none; /* Mouse passes through image to trigger card hover */
+        }
+
+        .card:hover img {
+            transform: translateY(-30px) rotate(-12deg) scale(1.15) !important;
+        }
+
+        .card-info {
+            display: flex;
+            flex-direction: column;
+            font-size: 0.72rem;
+            width: 100%;
+            word-wrap: break-word;
+            gap: 0.2rem;
+        }
+
+        .card-info span:first-child { font-weight: 600; }
+        .card-info span:last-child { color: var(--muted-color); }
+
+        .carousel-nav { display: flex; gap: 1rem; }
+
+        .nav-arrow {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s, border-color 0.3s;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-arrow:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: #fbcfe8;
+        }
+
+        .side-title { align-self: flex-end; text-align: right; }
+
+        /* Spec / Quick Configure Glass Overlay (Triggered on Nav/CTA click) */
+        .spec-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(1, 14, 12, 0.65);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.35s ease;
+        }
+
+        .spec-modal.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .spec-dialog {
+            width: min(520px, 90vw);
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 28px;
+            padding: 2rem;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+            transform: translateY(20px) scale(0.96);
+            transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+            position: relative;
+        }
+
+        .spec-modal.open .spec-dialog {
+            transform: translateY(0) scale(1);
+        }
+
+        .spec-close {
+            position: absolute;
+            top: 1.25rem;
+            right: 1.25rem;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(0, 0, 0, 0.35);
+            color: #fff;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+
+        .spec-close:hover {
+            background: #fbcfe8;
+            color: #011d17;
+        }
+
+        .spec-tag {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            background: #fbcfe8;
+            color: #011d17;
+            padding: 0.3rem 0.8rem;
+            border-radius: 100px;
+            margin-bottom: 0.9rem;
+        }
+
+        .spec-title {
+            font-family: var(--font-heading);
+            font-size: 2.6rem;
+            line-height: 1;
+            margin-bottom: 0.75rem;
+        }
+
+        .spec-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+            margin-top: 1.25rem;
+        }
+
+        .spec-cell {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 0.9rem 1rem;
+        }
+
+        .spec-label {
+            font-size: 0.68rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--muted-color);
+            margin-bottom: 0.25rem;
+        }
+
+        .spec-value {
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        @keyframes shine {
+            from { transform: translateX(-100%) rotate(45deg); }
+            to { transform: translateX(200%) rotate(45deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .main-product-3d { width: 100vw; height: 60vh; top: 40%; }
+        }
+
+        @media (max-width: 1200px) {
+            .hero-content { grid-template-columns: 1fr; padding-top: 8rem; }
+            .hero-center { order: -1; }
+            .main-title, .side-title { font-size: 5rem; }
+            .hero-right { align-items: center; text-align: center; }
+            .side-title { align-self: center; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <!-- 1. Rising Particles Container -->
+    <div id="bubbles-container"></div>
+
+    <!-- 2. Header -->
+    <header class="header">
+        <div class="logo">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2L20.66 7V17L12 22L3.34 17V7L12 2Z" stroke="currentColor" stroke-width="1.8" />
+                <path d="M8.5 15.5V8.5L15.5 15.5V8.5" stroke="#fbcfe8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Nitro</span>
+        </div>
+        <nav class="nav glass">
+            <a href="#" class="nav-item active" data-section="home">Home</a>
+            <a href="#" class="nav-item" data-section="specs">Specs</a>
+            <a href="#" class="nav-item" data-section="cooling">Cooling</a>
+            <a href="#" class="nav-item" data-section="display">Display</a>
+            <a href="#" class="nav-item" data-section="reviews">Reviews</a>
+        </nav>
+        <button class="contact-btn" id="configure-btn">Configure</button>
+    </header>
+
+    <!-- 3. Hero -->
+    <main class="hero">
+        <div class="hero-content">
+            <!-- 3a. Far-background floating cooling fins -->
+            <div class="leaves-container">
+                <div class="leaf l1" data-mesh="fin"><canvas width="180" height="180"></canvas></div>
+                <div class="leaf l2" data-mesh="fin"><canvas width="220" height="220"></canvas></div>
+                <div class="leaf l3" data-mesh="fin"><canvas width="180" height="180"></canvas></div>
+                <div class="leaf l4" data-mesh="fin"><canvas width="200" height="200"></canvas></div>
+            </div>
+
+            <!-- 3b. Left Column -->
+            <div class="hero-left">
+                <h1 class="main-title large-animation-1">
+                    <span class="outline">Pure</span><br>
+                    Power
+                </h1>
+                <p class="description">
+                    Unleash desktop-grade RTX 40-Series graphics. <br>
+                    Hyper-cooled speed redefined in every frame — <br>
+                    all in one stealth chassis.
+                </p>
+                <div class="cta-group">
+                    <button class="primary-btn" id="shop-btn">
+                        Shop Now
+                        <span class="plus-icon">+</span>
+                    </button>
+                </div>
+                <div class="award-badge">
+                    <div class="award-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M13 2L4 14H12L11 22L20 10H12L13 2Z" stroke="#fbcfe8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <div class="award-text">
+                        <span class="award-title">DESIGN AWARDS</span>
+                        <span class="award-subtitle">GAMING LAPTOP 2025</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3c. Background Floating Hardware Particles (Behind Laptop) -->
+            <div class="berries-container-bg">
+                <div class="berry b7" data-seed="7"><canvas width="160" height="160"></canvas></div>
+                <div class="berry b8" data-seed="8"><canvas width="160" height="160"></canvas></div>
+                <div class="berry b9" data-seed="9"><canvas width="160" height="160"></canvas></div>
+            </div>
+
+            <!-- 3d. Center 3D Acer Nitro Laptop -->
+            <div class="hero-center">
+                <canvas id="product-model" class="main-product-3d" aria-label="Acer Nitro Gaming Laptop 3D Model"></canvas>
+            </div>
+
+            <!-- 3e. Foreground Floating Hardware Particles (Above Text & Laptop) -->
+            <div class="berries-container">
+                <div class="berry b1" data-seed="1"><canvas width="260" height="260"></canvas></div>
+                <div class="berry b2" data-seed="2"><canvas width="180" height="180"></canvas></div>
+                <div class="berry b3" data-seed="3"><canvas width="280" height="280"></canvas></div>
+                <div class="berry b4" data-seed="4"><canvas width="200" height="200"></canvas></div>
+                <div class="berry b5" data-seed="5"><canvas width="180" height="180"></canvas></div>
+                <div class="berry b6" data-seed="6"><canvas width="240" height="240"></canvas></div>
+            </div>
+
+            <!-- 3f. Right Column (Edition Carousel + Side Title) -->
+            <div class="hero-right">
+                <div class="product-carousel">
+                    <div class="carousel-cards">
+                        <div class="card active" data-flavor="classic">
+                            <img id="card-img-classic" alt="Nitro V 15 Emerald">
+                            <div class="card-info">
+                                <span>Nitro V 15</span>
+                                <span>$999</span>
+                            </div>
+                        </div>
+                        <div class="card" data-flavor="blue">
+                            <img id="card-img-blue" alt="Nitro 16 Pro Cobalt" style="filter: brightness(0.82);">
+                            <div class="card-info">
+                                <span>Nitro 16 Pro</span>
+                                <span>$1,499</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-nav">
+                        <button class="nav-arrow" id="prev-card" aria-label="Previous edition">←</button>
+                        <button class="nav-arrow" id="next-card" aria-label="Next edition">→</button>
+                    </div>
+                </div>
+                <h2 class="side-title large-animation-1">
+                    <span class="outline">Hyper</span><br>
+                    Fast
+                </h2>
+            </div>
+        </div>
+    </main>
+
+    <!-- Quick Spec / Configure Glass Modal -->
+    <div class="spec-modal" id="spec-modal" aria-hidden="true">
+        <div class="spec-dialog">
+            <button class="spec-close" id="spec-close" aria-label="Close modal">×</button>
+            <span class="spec-tag" id="modal-tag">NITRO V 15 • EMERALD EDITION</span>
+            <h3 class="spec-title" id="modal-title">Built To Dominate</h3>
+            <p class="description" id="modal-desc" style="font-size: 0.95rem;">
+                Engineered with NVIDIA GeForce RTX 40-Series ray tracing, DLSS 3.5 AI frame generation, and dual-fan AeroBlade thermal exhaust.
+            </p>
+            <div class="spec-grid" id="modal-grid">
+                <div class="spec-cell">
+                    <div class="spec-label">Processor</div>
+                    <div class="spec-value">Intel Core i7-13620H</div>
+                </div>
+                <div class="spec-cell">
+                    <div class="spec-label">Graphics</div>
+                    <div class="spec-value">RTX 4060 8GB GDDR6</div>
+                </div>
+                <div class="spec-cell">
+                    <div class="spec-label">Display</div>
+                    <div class="spec-value">15.6" FHD 165Hz IPS</div>
+                </div>
+                <div class="spec-cell">
+                    <div class="spec-label">Cooling</div>
+                    <div class="spec-value">Dual-Fan Quad Exhaust</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. Hidden SVG Filter -->
+    <svg style="position: absolute; width: 0; height: 0; opacity: 0; pointer-events: none;">
+        <filter id="frosted">
+            <feTurbulence type="fractalNoise" baseFrequency="0.0125" numOctaves="3" result="noise" />
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="80" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+    </svg>
+
+    <script>
+        // =========================================================================
+        // 1. INLINE VECTOR DATA-URI ASSETS (Cards + Rising Energy Bubbles)
+        // =========================================================================
+        function makeLaptopThumbSVG(accentHex, screenGlowHex, screenDarkHex, label) {
+            const svg = `
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 180">
+                <defs>
+                    <linearGradient id="lid-${label}" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#222730"/>
+                        <stop offset="100%" stop-color="#0d0f14"/>
+                    </linearGradient>
+                    <linearGradient id="scr-${label}" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="${screenGlowHex}"/>
+                        <stop offset="55%" stop-color="${screenDarkHex}"/>
+                        <stop offset="100%" stop-color="#05080d"/>
+                    </linearGradient>
+                    <linearGradient id="base-${label}" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#171b22"/>
+                        <stop offset="50%" stop-color="#262c36"/>
+                        <stop offset="100%" stop-color="#0e1116"/>
+                    </linearGradient>
+                </defs>
+                <!-- Screen Lid -->
+                <g transform="translate(110,82) rotate(-14) translate(-110,-82)">
+                    <path d="M44 26 L174 20 L182 98 L36 106 Z" fill="url(#lid-${label})" stroke="#3b4252" stroke-width="2"/>
+                    <path d="M51 33 L167 28 L173 92 L44 99 Z" fill="url(#scr-${label})"/>
+                    <!-- Screen Geometric Nitro HUD -->
+                    <polygon points="75,45 145,38 118,84" fill="${accentHex}" opacity="0.32"/>
+                    <path d="M88 78 L96 48 L120 75 L128 45" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+                    <path d="M88 78 L96 48 L120 75 L128 45" fill="none" stroke="${accentHex}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Base Deck -->
+                    <path d="M36 106 L182 98 L202 132 L22 144 Z" fill="url(#base-${label})" stroke="#333945" stroke-width="1.8"/>
+                    <!-- RGB Keyboard Glow -->
+                    <path d="M52 109 L166 102 L175 119 L45 127 Z" fill="#090b0f" stroke="${accentHex}" stroke-width="1.2" opacity="0.95"/>
+                    <line x1="56" y1="114" x2="162" y2="108" stroke="${accentHex}" stroke-width="2" stroke-dasharray="6 4" opacity="0.85"/>
+                    <line x1="52" y1="120" x2="167" y2="113" stroke="${accentHex}" stroke-width="2" stroke-dasharray="7 3" opacity="0.75"/>
+                    <!-- Touchpad -->
+                    <path d="M86 127 L134 124 L138 134 L84 137 Z" fill="#141820" stroke="${accentHex}" stroke-width="1" opacity="0.8"/>
+                    <!-- Front Chassis Lip -->
+                    <path d="M22 144 L202 132 L200 139 L24 151 Z" fill="#090b0f"/>
+                    <line x1="88" y1="143" x2="136" y2="140" stroke="${accentHex}" stroke-width="2.2" stroke-linecap="round"/>
+                </g>
+            </svg>`;
+            return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg.trim());
+        }
+
+        function makeEnergyOrbSVG() {
+            const svg = `
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+                <defs>
+                    <radialGradient id="orbGrad" cx="35%" cy="35%" r="65%">
+                        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
+                        <stop offset="35%" stop-color="#fbcfe8" stop-opacity="0.45"/>
+                        <stop offset="75%" stop-color="#5eead4" stop-opacity="0.18"/>
+                        <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+                    </radialGradient>
+                </defs>
+                <circle cx="32" cy="32" r="28" fill="url(#orbGrad)" stroke="rgba(255,255,255,0.45)" stroke-width="1.2"/>
+                <ellipse cx="22" cy="20" rx="7" ry="4" transform="rotate(-30 22 20)" fill="#ffffff" opacity="0.65"/>
+            </svg>`;
+            return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg.trim());
+        }
+
+        document.getElementById('card-img-classic').src = makeLaptopThumbSVG('#2dd4bf', '#0f766e', '#042f2e', 'classic');
+        document.getElementById('card-img-blue').src = makeLaptopThumbSVG('#38bdf8', '#1d4ed8', '#082f49', 'blue');
+        const ORB_IMG_URI = makeEnergyOrbSVG();
+
+        // =========================================================================
+        // 2. THREE.JS 3D ACER NITRO GAMING LAPTOP (CENTER HERO)
+        // =========================================================================
+        const productCanvas = document.querySelector('#product-model');
+        const berriesFG = document.querySelector('.berries-container');
+        const berriesBG = document.querySelector('.berries-container-bg');
+        const leavesBG = document.querySelector('.leaves-container');
+        const allBerries = document.querySelectorAll('.berry');
+        const allLeaves = document.querySelectorAll('.leaf');
+        const cards = document.querySelectorAll('.card');
+
+        let isSwitching = false;
+        let currentFlavor = 'classic';
+        let switchSpin = 0;
+
+        // Drag-to-orbit state (mimics model-viewer camera-controls)
+        let isDragging = false;
+        let dragStart = { x: 0, y: 0 };
+        let dragOrbit = { x: 0, y: 0 };
+        let targetDragOrbit = { x: 0, y: 0 };
+
+        // Three.js Hero Scene Setup
+        const heroRenderer = new THREE.WebGLRenderer({
+            canvas: productCanvas,
+            alpha: true,
+            antialias: true,
+            powerPreference: 'high-performance'
+        });
+        heroRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        heroRenderer.toneMapping = THREE.ACESFilmicToneMapping;
+        heroRenderer.toneMappingExposure = 1.25;
+
+        const heroScene = new THREE.Scene();
+        const heroCamera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
+        heroCamera.position.set(0, 0.7, 9.6);
+
+        function resizeHeroRenderer() {
+            const w = productCanvas.clientWidth || window.innerWidth * 0.8;
+            const h = productCanvas.clientHeight || window.innerHeight * 0.8;
+            heroRenderer.setSize(w, h, false);
+            heroCamera.aspect = w / h;
+            heroCamera.updateProjectionMatrix();
+        }
+        resizeHeroRenderer();
+        window.addEventListener('resize', resizeHeroRenderer);
+
+        // Lighting for the Laptop
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.8);
+        heroScene.add(ambientLight);
+
+        const keyLight = new THREE.DirectionalLight(0xffffff, 2.0);
+        keyLight.position.set(5, 8, 7);
+        heroScene.add(keyLight);
+
+        const fillLight = new THREE.DirectionalLight(0xcffafe, 0.9);
+        fillLight.position.set(-7, 3, 5);
+        heroScene.add(fillLight);
+
+        const rimLight = new THREE.PointLight(0x2dd4bf, 3.5, 18);
+        rimLight.position.set(0, 3.5, -5);
+        heroScene.add(rimLight);
+
+        const pinkRimLight = new THREE.PointLight(0xfbcfe8, 1.8, 16);
+        pinkRimLight.position.set(-5, -2.5, 4);
+        heroScene.add(pinkRimLight);
+
+        // Procedural Textures for Laptop Screen, Keyboard Palmrest, and Back Lid
+        function createScreenTexture(flavor) {
+            const c = document.createElement('canvas');
+            c.width = 1024;
+            c.height = 640;
+            const ctx = c.getContext('2d');
+
+            const isBlue = flavor === 'blue';
+            const c1 = isBlue ? '#0284c7' : '#0d9488';
+            const c2 = isBlue ? '#38bdf8' : '#2dd4bf';
+            const c3 = isBlue ? '#082f49' : '#022c22';
+
+            const bg = ctx.createRadialGradient(512, 320, 40, 512, 320, 560);
+            bg.addColorStop(0, c1);
+            bg.addColorStop(0.55, c3);
+            bg.addColorStop(1, '#04070c');
+            ctx.fillStyle = bg;
+            ctx.fillRect(0, 0, c.width, c.height);
+
+            // Futuristic Angular Wallpaper Shards
+            ctx.save();
+            ctx.globalAlpha = 0.25;
+            ctx.fillStyle = c2;
+            ctx.beginPath();
+            ctx.moveTo(140, 640);
+            ctx.lineTo(480, 90);
+            ctx.lineTo(660, 640);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.fillStyle = '#fbcfe8';
+            ctx.globalAlpha = 0.16;
+            ctx.beginPath();
+            ctx.moveTo(540, 0);
+            ctx.lineTo(890, 0);
+            ctx.lineTo(650, 540);
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+
+            // Subtle Grid Lines
+            ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+            ctx.lineWidth = 1;
+            for (let x = 0; x < 1024; x += 64) {
+                ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 640); ctx.stroke();
+            }
+            for (let y = 0; y < 640; y += 64) {
+                ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(1024, y); ctx.stroke();
+            }
+
+            // Center Nitro Emblem & Typography
+            ctx.save();
+            ctx.translate(512, 290);
+            ctx.strokeStyle = c2;
+            ctx.lineWidth = 6;
+            ctx.beginPath();
+            ctx.moveTo(-110, -80); ctx.lineTo(110, -80); ctx.lineTo(145, 0);
+            ctx.lineTo(110, 80); ctx.lineTo(-110, 80); ctx.lineTo(-145, 0);
+            ctx.closePath();
+            ctx.stroke();
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '900 72px Outfit, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('NITRO', 0, -6);
+
+            ctx.fillStyle = '#fbcfe8';
+            ctx.font = '700 22px Manrope, sans-serif';
+            ctx.fillText(isBlue ? '16 PRO • RTX 4070 • 240HZ' : 'V 15 • RTX 4060 • 165HZ', 0, 48);
+            ctx.restore();
+
+            // NitroSense Telemetry HUD Corners
+            ctx.fillStyle = 'rgba(0,0,0,0.45)';
+            ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.roundRect(42, 42, 210, 86, 14);
+            ctx.fill(); ctx.stroke();
+
+            ctx.fillStyle = c2;
+            ctx.font = '700 16px Inter, sans-serif';
+            ctx.fillText('GPU TEMP', 64, 72);
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '700 28px Outfit, sans-serif';
+            ctx.fillText(isBlue ? '61°C  •  140W' : '64°C  •  115W', 64, 108);
+
+            ctx.fillStyle = 'rgba(0,0,0,0.45)';
+            ctx.beginPath();
+            ctx.roundRect(772, 42, 210, 86, 14);
+            ctx.fill(); ctx.stroke();
+
+            ctx.fillStyle = '#fbcfe8';
+            ctx.font = '700 16px Inter, sans-serif';
+            ctx.fillText('AEROBLADE FAN', 794, 72);
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '700 28px Outfit, sans-serif';
+            ctx.fillText('5,800 RPM', 794, 108);
+
+            // Bottom Taskbar
+            ctx.fillStyle = 'rgba(5, 10, 16, 0.72)';
+            ctx.beginPath();
+            ctx.roundRect(262, 570, 500, 44, 16);
+            ctx.fill();
+            ctx.fillStyle = c2;
+            ctx.beginPath();
+            ctx.arc(512, 592, 9, 0, Math.PI * 2);
+            ctx.fill();
+
+            const tex = new THREE.CanvasTexture(c);
+            tex.anisotropy = 4;
+            return tex;
+        }
+
+        function createBackLidTexture(flavor) {
+            const c = document.createElement('canvas');
+            c.width = 1024;
+            c.height = 640;
+            const ctx = c.getContext('2d');
+            const isBlue = flavor === 'blue';
+            const accent = isBlue ? '#38bdf8' : '#2dd4bf';
+
+            ctx.fillStyle = '#151921';
+            ctx.fillRect(0, 0, 1024, 640);
+
+            // Brushed metal micro lines
+            ctx.strokeStyle = 'rgba(255,255,255,0.03)';
+            for (let i = 0; i < 640; i += 3) {
+                ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(1024, i); ctx.stroke();
+            }
+
+            // Aggressive Nitro Chevron Accent Lines
+            ctx.strokeStyle = accent;
+            ctx.lineWidth = 8;
+            ctx.shadowColor = accent;
+            ctx.shadowBlur = 18;
+
+            ctx.beginPath();
+            ctx.moveTo(140, 120); ctx.lineTo(360, 320); ctx.lineTo(140, 520);
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(884, 120); ctx.lineTo(664, 320); ctx.lineTo(884, 520);
+            ctx.stroke();
+
+            // Center Metallic Nitro Logo
+            ctx.shadowBlur = 0;
+            ctx.fillStyle = '#e2e8f0';
+            ctx.font = '900 52px Outfit, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('ACER NITRO', 512, 320);
+
+            const tex = new THREE.CanvasTexture(c);
+            tex.anisotropy = 4;
+            return tex;
+        }
+
+        const screenTextures = {
+            classic: createScreenTexture('classic'),
+            blue: createScreenTexture('blue')
+        };
+        const lidTextures = {
+            classic: createBackLidTexture('classic'),
+            blue: createBackLidTexture('blue')
+        };
+
+        // Build 3D Acer Nitro Laptop Assembly
+        const laptopPivot = new THREE.Group();
+        heroScene.add(laptopPivot);
+
+        const chassisMat = new THREE.MeshStandardMaterial({
+            color: 0x181c24,
+            roughness: 0.34,
+            metalness: 0.78
+        });
+        const darkMat = new THREE.MeshStandardMaterial({
+            color: 0x0b0e13,
+            roughness: 0.55,
+            metalness: 0.45
+        });
+        const accentEmissiveMat = new THREE.MeshStandardMaterial({
+            color: 0x2dd4bf,
+            emissive: 0x14b8a6,
+            emissiveIntensity: 1.6,
+            roughness: 0.2,
+            metalness: 0.3
+        });
+        const wasdMat = new THREE.MeshStandardMaterial({
+            color: 0xfbcfe8,
+            emissive: 0x2dd4bf,
+            emissiveIntensity: 0.9,
+            roughness: 0.25,
+            metalness: 0.2
+        });
+
+        // Base Chassis (with angled aggressive rear exhaust)
+        const baseGroup = new THREE.Group();
+        baseGroup.position.set(0, -0.55, 0.25);
+        laptopPivot.add(baseGroup);
+
+        const mainBaseGeo = new THREE.BoxGeometry(3.7, 0.17, 2.55);
+        const mainBase = new THREE.Mesh(mainBaseGeo, chassisMat);
+        baseGroup.add(mainBase);
+
+        // Rear Thermal Exhaust Tail
+        const rearTailGeo = new THREE.BoxGeometry(3.5, 0.14, 0.35);
+        const rearTail = new THREE.Mesh(rearTailGeo, darkMat);
+        rearTail.position.set(0, 0.01, -1.35);
+        baseGroup.add(rearTail);
+
+        // Rear Glowing Exhaust Fins (Left & Right)
+        for (let side of [-1.05, 1.05]) {
+            const exhaustBar = new THREE.Mesh(
+                new THREE.BoxGeometry(0.95, 0.055, 0.06),
+                accentEmissiveMat
+            );
+            exhaustBar.position.set(side, 0.01, -1.52);
+            baseGroup.add(exhaustBar);
+
+            for (let f = -4; f <= 4; f++) {
+                const fin = new THREE.Mesh(
+                    new THREE.BoxGeometry(0.025, 0.11, 0.12),
+                    chassisMat
+                );
+                fin.position.set(side + f * 0.1, 0.01, -1.49);
+                baseGroup.add(fin);
+            }
+        }
+
+        // Front Chamfer Glow Strip
+        const frontLed = new THREE.Mesh(
+            new THREE.BoxGeometry(1.1, 0.022, 0.03),
+            accentEmissiveMat
+        );
+        frontLed.position.set(0, -0.04, 1.275);
+        baseGroup.add(frontLed);
+
+        // Keyboard Well
+        const kbWell = new THREE.Mesh(
+            new THREE.BoxGeometry(3.25, 0.02, 1.15),
+            darkMat
+        );
+        kbWell.position.set(0, 0.085, -0.25);
+        baseGroup.add(kbWell);
+
+        // RGB Under-Glow Plane beneath keys
+        const kbGlow = new THREE.Mesh(
+            new THREE.PlaneGeometry(3.16, 1.06),
+            new THREE.MeshBasicMaterial({
+                color: 0x2dd4bf,
+                transparent: true,
+                opacity: 0.32
+            })
+        );
+        kbGlow.rotation.x = -Math.PI / 2;
+        kbGlow.position.set(0, 0.097, -0.25);
+        baseGroup.add(kbGlow);
+
+        // Individual 3D Keycaps (6 rows x 15 cols)
+        const keyGeo = new THREE.BoxGeometry(0.17, 0.028, 0.14);
+        const keyMat = new THREE.MeshStandardMaterial({
+            color: 0x161a22,
+            roughness: 0.4,
+            metalness: 0.4
+        });
+        for (let r = 0; r < 6; r++) {
+            for (let col = 0; col < 15; col++) {
+                // Skip spacebar slots
+                if (r === 5 && col >= 5 && col <= 8) continue;
+                const isWASD = (r === 2 && col === 2) || (r === 3 && col >= 1 && col <= 3);
+                const isNitroKey = (r === 0 && col === 13);
+                const mat = (isWASD || isNitroKey) ? wasdMat : keyMat;
+                const key = new THREE.Mesh(keyGeo, mat);
+                key.position.set(-1.44 + col * 0.205, 0.105, -0.72 + r * 0.185);
+                baseGroup.add(key);
+            }
+        }
+        // Spacebar
+        const spaceBar = new THREE.Mesh(new THREE.BoxGeometry(0.78, 0.028, 0.14), keyMat);
+        spaceBar.position.set(-0.1, 0.105, -0.72 + 5 * 0.185);
+        baseGroup.add(spaceBar);
+
+        // Precision Trackpad with subtle glowing border
+        const trackpad = new THREE.Mesh(
+            new THREE.BoxGeometry(1.05, 0.015, 0.65),
+            new THREE.MeshStandardMaterial({ color: 0x1f2530, roughness: 0.2, metalness: 0.65 })
+        );
+        trackpad.position.set(-0.22, 0.088, 0.72);
+        baseGroup.add(trackpad);
+
+        const trackpadRim = new THREE.Mesh(
+            new THREE.BoxGeometry(1.08, 0.01, 0.68),
+            accentEmissiveMat
+        );
+        trackpadRim.position.set(-0.22, 0.084, 0.72);
+        baseGroup.add(trackpadRim);
+
+        // Twin Hinges
+        for (let hx of [-1.2, 1.2]) {
+            const hinge = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.065, 0.065, 0.36, 16),
+                chassisMat
+            );
+            hinge.rotation.z = Math.PI / 2;
+            hinge.position.set(hx, 0.08, -1.18);
+            baseGroup.add(hinge);
+        }
+
+        // Hinged Display Lid Group
+        const lidGroup = new THREE.Group();
+        lidGroup.position.set(0, 0.08, -1.18);
+        lidGroup.rotation.x = -0.34; // Opened ~110 deg toward viewer
+        baseGroup.add(lidGroup);
+
+        // Lid Outer Shell
+        const lidShell = new THREE.Mesh(
+            new THREE.BoxGeometry(3.7, 2.28, 0.09),
+            chassisMat
+        );
+        lidShell.position.set(0, 1.15, 0);
+        lidGroup.add(lidShell);
+
+        // Lid Inner Dark Bezel
+        const lidBezel = new THREE.Mesh(
+            new THREE.PlaneGeometry(3.58, 2.16),
+            darkMat
+        );
+        lidBezel.position.set(0, 1.15, 0.047);
+        lidGroup.add(lidBezel);
+
+        // Lid Active Display Panel
+        const screenMat = new THREE.MeshBasicMaterial({
+            map: screenTextures.classic
+        });
+        const screenMesh = new THREE.Mesh(
+            new THREE.PlaneGeometry(3.42, 1.98),
+            screenMat
+        );
+        screenMesh.position.set(0, 1.18, 0.05);
+        lidGroup.add(screenMesh);
+
+        // Back Lid Graphic Panel (visible during 720-degree spin!)
+        const backLidMat = new THREE.MeshStandardMaterial({
+            map: lidTextures.classic,
+            roughness: 0.35,
+            metalness: 0.7
+        });
+        const backLidMesh = new THREE.Mesh(
+            new THREE.PlaneGeometry(3.66, 2.24),
+            backLidMat
+        );
+        backLidMesh.rotation.y = Math.PI;
+        backLidMesh.position.set(0, 1.15, -0.047);
+        lidGroup.add(backLidMesh);
+
+        // Initial heroic tilt of the laptop
+        laptopPivot.rotation.set(0.18, -0.36, 0.08);
+
+        // Drag-to-orbit listeners on the 3D laptop canvas
+        productCanvas.addEventListener('pointerdown', (e) => {
+            isDragging = true;
+            dragStart.x = e.clientX;
+            dragStart.y = e.clientY;
+        });
+        window.addEventListener('pointermove', (e) => {
+            if (!isDragging) return;
+            const dx = e.clientX - dragStart.x;
+            const dy = e.clientY - dragStart.y;
+            targetDragOrbit.x += dx * 0.008;
+            targetDragOrbit.y = Math.max(-0.45, Math.min(0.45, targetDragOrbit.y + dy * 0.005));
+            dragStart.x = e.clientX;
+            dragStart.y = e.clientY;
+        });
+        window.addEventListener('pointerup', () => {
+            isDragging = false;
+        });
+
+        // =========================================================================
+        // 3. SHARED OFFSCREEN 3D RENDERER FOR FLOATING HARDWARE (.berry & .leaf)
+        // =========================================================================
+        const offCanvas = document.createElement('canvas');
+        offCanvas.width = 256;
+        offCanvas.height = 256;
+        const offRenderer = new THREE.WebGLRenderer({
+            canvas: offCanvas,
+            alpha: true,
+            antialias: true
+        });
+        offRenderer.setSize(256, 256, false);
+
+        const offScene = new THREE.Scene();
+        const offCamera = new THREE.PerspectiveCamera(35, 1, 0.1, 50);
+        offCamera.position.set(0, 0.4, 4.2);
+        offCamera.lookAt(0, 0, 0);
+
+        offScene.add(new THREE.AmbientLight(0xffffff, 0.9));
+        const offKey = new THREE.DirectionalLight(0xffffff, 2.0);
+        offKey.position.set(3, 5, 4);
+        offScene.add(offKey);
+        const offRim = new THREE.PointLight(0x2dd4bf, 3.0, 12);
+        offRim.position.set(-3, -2, 3);
+        offScene.add(offRim);
+
+        // Model A (Classic): AeroBlade 3D Metallic Cooling Fan
+        const fanGroup = new THREE.Group();
+        const fanMetal = new THREE.MeshStandardMaterial({ color: 0x262c36, roughness: 0.25, metalness: 0.9 });
+        const fanGlowMat = new THREE.MeshStandardMaterial({ color: 0x2dd4bf, emissive: 0x14b8a6, emissiveIntensity: 1.5 });
+        const fanHub = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.38, 0.22, 24), fanMetal);
+        fanHub.rotation.x = Math.PI / 2;
+        fanGroup.add(fanHub);
+        const fanRing = new THREE.Mesh(new THREE.TorusGeometry(0.95, 0.08, 12, 36), fanMetal);
+        fanGroup.add(fanRing);
+        const fanLedRing = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.035, 10, 28), fanGlowMat);
+        fanLedRing.position.z = 0.11;
+        fanGroup.add(fanLedRing);
+        const bladeGeo = new THREE.BoxGeometry(0.24, 0.56, 0.04);
+        for (let b = 0; b < 9; b++) {
+            const pivot = new THREE.Group();
+            pivot.rotation.z = (b / 9) * Math.PI * 2;
+            const blade = new THREE.Mesh(bladeGeo, fanMetal);
+            blade.position.y = 0.62;
+            blade.rotation.y = 0.55;
+            pivot.add(blade);
+            fanGroup.add(pivot);
+        }
+        offScene.add(fanGroup);
+
+        // Model B (Blue): Cobalt RTX Polyhedral Core / Crystal
+        const coreGroup = new THREE.Group();
+        const coreShell = new THREE.Mesh(
+            new THREE.OctahedronGeometry(0.85, 0),
+            new THREE.MeshStandardMaterial({
+                color: 0x1e3a8a,
+                emissive: 0x0284c7,
+                emissiveIntensity: 0.85,
+                roughness: 0.15,
+                metalness: 0.85
+            })
+        );
+        coreGroup.add(coreShell);
+        const coreWire = new THREE.Mesh(
+            new THREE.OctahedronGeometry(1.06, 0),
+            new THREE.MeshBasicMaterial({ color: 0x38bdf8, wireframe: true, transparent: true, opacity: 0.6 })
+        );
+        coreGroup.add(coreWire);
+        const coreOrbitRing = new THREE.Mesh(
+            new THREE.TorusGeometry(1.18, 0.035, 10, 32),
+            new THREE.MeshStandardMaterial({ color: 0xfbcfe8, emissive: 0x38bdf8, emissiveIntensity: 1.2 })
+        );
+        coreOrbitRing.rotation.x = 1.1;
+        coreGroup.add(coreOrbitRing);
+        coreGroup.visible = false;
+        offScene.add(coreGroup);
+
+        // Model C (Leaves BG): Floating Carbon Thermal Fin
+        const finGroup = new THREE.Group();
+        const finMesh = new THREE.Mesh(
+            new THREE.BoxGeometry(1.3, 0.16, 0.72),
+            new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.3, metalness: 0.85 })
+        );
+        const finEdge = new THREE.Mesh(
+            new THREE.BoxGeometry(1.34, 0.04, 0.76),
+            new THREE.MeshStandardMaterial({ color: 0x5eead4, emissive: 0x0d9488, emissiveIntensity: 0.9 })
+        );
+        finGroup.add(finMesh);
+        finGroup.add(finEdge);
+        finGroup.visible = false;
+        offScene.add(finGroup);
+
+        const berryCanvases = Array.from(allBerries).map((el, idx) => ({
+            el,
+            canvas: el.querySelector('canvas'),
+            ctx: el.querySelector('canvas').getContext('2d'),
+            rotOffset: idx * 0.95
+        }));
+
+        const leafCanvases = Array.from(allLeaves).map((el, idx) => ({
+            el,
+            canvas: el.querySelector('canvas'),
+            ctx: el.querySelector('canvas').getContext('2d'),
+            rotOffset: idx * 1.4
+        }));
+
+        let activeBerryType = 'classic';
+
+        function renderFloating3DSprites(time) {
+            // Render active hardware particle (.berry)
+            const activeObj = activeBerryType === 'blue' ? coreGroup : fanGroup;
+            fanGroup.visible = activeBerryType !== 'blue';
+            coreGroup.visible = activeBerryType === 'blue';
+            finGroup.visible = false;
+            offRim.color.setHex(activeBerryType === 'blue' ? 0x38bdf8 : 0x2dd4bf);
+
+            berryCanvases.forEach((item, i) => {
+                activeObj.rotation.x = 0.45 + Math.sin(time * 0.9 + item.rotOffset) * 0.35;
+                activeObj.rotation.y = time * (0.7 + (i % 3) * 0.15) + item.rotOffset;
+                activeObj.rotation.z = Math.cos(time * 0.6 + item.rotOffset) * 0.25;
+                offRenderer.render(offScene, offCamera);
+                item.ctx.clearRect(0, 0, item.canvas.width, item.canvas.height);
+                item.ctx.drawImage(offCanvas, 0, 0, item.canvas.width, item.canvas.height);
+            });
+
+            // Render far-background thermal fins (.leaf)
+            fanGroup.visible = false;
+            coreGroup.visible = false;
+            finGroup.visible = true;
+
+            leafCanvases.forEach((item, i) => {
+                finGroup.rotation.x = 0.55 + Math.sin(time * 0.5 + item.rotOffset) * 0.3;
+                finGroup.rotation.y = time * 0.35 + item.rotOffset;
+                finGroup.rotation.z = 0.35 + Math.cos(time * 0.4 + item.rotOffset) * 0.2;
+                offRenderer.render(offScene, offCamera);
+                item.ctx.clearRect(0, 0, item.canvas.width, item.canvas.height);
+                item.ctx.drawImage(offCanvas, 0, 0, item.canvas.width, item.canvas.height);
+            });
+        }
+
+        // =========================================================================
+        // 4. CHOREOGRAPHED EDITION / FLAVOR SWITCHING (720° Spin + Implode/Explode)
+        // =========================================================================
+        function applyLaptopTheme(flavor) {
+            const isBlue = flavor === 'blue';
+            screenMat.map = isBlue ? screenTextures.blue : screenTextures.classic;
+            screenMat.needsUpdate = true;
+            backLidMat.map = isBlue ? lidTextures.blue : lidTextures.classic;
+            backLidMat.needsUpdate = true;
+
+            const hexColor = isBlue ? 0x38bdf8 : 0x2dd4bf;
+            const emissiveHex = isBlue ? 0x0284c7 : 0x14b8a6;
+            accentEmissiveMat.color.setHex(hexColor);
+            accentEmissiveMat.emissive.setHex(emissiveHex);
+            wasdMat.emissive.setHex(hexColor);
+            kbGlow.material.color.setHex(hexColor);
+            rimLight.color.setHex(hexColor);
+        }
+
+        cards.forEach(card => {
+            card.addEventListener('click', () => {
+                const flavor = card.dataset.flavor;
+                if (isSwitching || flavor === currentFlavor) return;
+                cards.forEach(c => c.classList.remove('active'));
+                card.classList.add('active');
+                switchFlavor(flavor);
+            });
+        });
+
+        // Carousel arrow buttons also trigger edition switching
+        function cycleEdition() {
+            if (isSwitching) return;
+            const nextFlavor = currentFlavor === 'classic' ? 'blue' : 'classic';
+            cards.forEach(c => {
+                c.classList.toggle('active', c.dataset.flavor === nextFlavor);
+            });
+            switchFlavor(nextFlavor);
+        }
+        document.getElementById('prev-card').addEventListener('click', cycleEdition);
+        document.getElementById('next-card').addEventListener('click', cycleEdition);
+
+        async function switchFlavor(flavor) {
+            if (isSwitching) return;
+            isSwitching = true;
+            currentFlavor = flavor;
+            const body = document.body;
+            const berries = document.querySelectorAll('.berry');
+            const heroCenter = document.querySelector('.hero-center');
+
+            // 1. Background Animation
+            const targetColors = flavor === 'blue' ?
+                { inner: '#0b4f8a', mid: '#04294e', outer: '#010c14' } :
+                { inner: '#0b8a78', mid: '#044e3b', outer: '#011411' };
+
+            gsap.to(body, {
+                '--bg-inner': targetColors.inner,
+                '--bg-mid': targetColors.mid,
+                '--bg-outer': targetColors.outer,
+                duration: 1.5,
+                ease: 'power2.inOut'
+            });
+
+            // 2. Laptop 720-degree Spin Animation (360° + blur -> swap -> 720° settle)
+            const spinObj = { val: 0, blur: 0 };
+            gsap.to(spinObj, {
+                val: 360,
+                blur: 15,
+                duration: 0.6,
+                ease: 'power2.in',
+                onUpdate: () => {
+                    switchSpin = spinObj.val;
+                    productCanvas.style.filter = `blur(${spinObj.blur}px)`;
+                },
+                onComplete: () => {
+                    // SWAP at peak
+                    if (flavor === 'blue') {
+                        body.classList.add('blue-theme');
+                    } else {
+                        body.classList.remove('blue-theme');
+                    }
+                    applyLaptopTheme(flavor);
+
+                    gsap.to(spinObj, {
+                        val: 720,
+                        blur: 0,
+                        duration: 1.5,
+                        ease: 'back.out(0.7)',
+                        onUpdate: () => {
+                            switchSpin = spinObj.val;
+                            productCanvas.style.filter = `blur(${spinObj.blur}px)`;
+                        },
+                        onComplete: () => {
+                            switchSpin = 0;
+                            productCanvas.style.filter = 'none';
+                        }
+                    });
+                }
+            });
+
+            // 3. Hardware Particles "Implode & Reveal" with Dynamic Positioning
+            let completedBerries = 0;
+            berries.forEach((berry) => {
+                const bW = berry.offsetWidth / 2;
+                const bH = berry.offsetHeight / 2;
+                const centerX = (window.innerWidth / 2 - berry.offsetLeft - bW);
+                const centerY = (window.innerHeight / 2 - berry.offsetTop - bH);
+
+                const startAngle = parseFloat(berry.dataset.angle) || 0;
+                const currentBaseX = parseFloat(berry.dataset.baseX) || 0;
+                const currentBaseY = parseFloat(berry.dataset.baseY) || 0;
+
+                // New random target position
+                const nextBaseX = (Math.random() - 0.5) * 200;
+                const nextBaseY = (Math.random() - 0.5) * 200;
+
+                gsap.set(berry, {
+                    rotation: startAngle,
+                    x: currentBaseX,
+                    y: currentBaseY
+                });
+
+                const berryTl = gsap.timeline();
+
+                berryTl.to(berry, {
+                    x: centerX,
+                    y: centerY,
+                    rotation: startAngle + 45,
+                    scale: 0.1,
+                    opacity: 0,
+                    duration: 0.5,
+                    ease: 'power2.in',
+                    onComplete: () => {
+                        activeBerryType = flavor;
+                        heroCenter.style.zIndex = 50;
+                    }
+                })
+                .to(berry, {
+                    duration: 0.3
+                })
+                .to(berry, {
+                    onStart: () => {
+                        heroCenter.style.zIndex = 1;
+                    },
+                    x: nextBaseX,
+                    y: nextBaseY,
+                    rotation: startAngle + 90,
+                    scale: 1,
+                    opacity: 1,
+                    duration: 0.9,
+                    ease: 'back.out(1.5)',
+                    onComplete: () => {
+                        berry.dataset.angle = startAngle + 90;
+                        berry.dataset.baseX = nextBaseX;
+                        berry.dataset.baseY = nextBaseY;
+                        berry.dataset.rx = 0;
+                        berry.dataset.ry = 0;
+
+                        completedBerries++;
+                        if (completedBerries === berries.length) {
+                            isSwitching = false;
+                        }
+                    }
+                });
+            });
+        }
+
+        // =========================================================================
+        // 5. MOUSE TRACKING, PARALLAX, FORCE-FIELD REPULSION & ANIMATION LOOP
+        // =========================================================================
+        allBerries.forEach(b => {
+            b.dataset.rx = 0; b.dataset.ry = 0; b.dataset.angle = Math.random() * 360;
+            b.dataset.baseX = 0; b.dataset.baseY = 0;
+            b.dataset.targetRx = 0; b.dataset.targetRy = 0;
+        });
+
+        let mouse = { x: 0, y: 0, px: -9999, py: -9999 };
+        let currentMouse = { x: 0, y: 0 };
+
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = (e.clientX / window.innerWidth) - 0.5;
+            mouse.y = (e.clientY / window.innerHeight) - 0.5;
+            mouse.px = e.clientX;
+            mouse.py = e.clientY;
+        });
+
+        function animate() {
+            const time = Date.now() * 0.001;
+
+            // Smoothly interpolate current mouse to target mouse (lerp 0.05)
+            currentMouse.x += (mouse.x - currentMouse.x) * 0.05;
+            currentMouse.y += (mouse.y - currentMouse.y) * 0.05;
+            dragOrbit.x += (targetDragOrbit.x - dragOrbit.x) * 0.08;
+            dragOrbit.y += (targetDragOrbit.y - dragOrbit.y) * 0.08;
+
+            // Tilt the 3D Laptop toward cursor + add 720-degree switch spin
+            const spinRad = (switchSpin * Math.PI) / 180;
+            const yawRad = -0.34 + (currentMouse.x * 40 * Math.PI / 180) + spinRad + dragOrbit.x;
+            const pitchRad = 0.22 + (currentMouse.y * 20 * Math.PI / 180) + dragOrbit.y;
+
+            laptopPivot.rotation.y = yawRad;
+            laptopPivot.rotation.x = pitchRad;
+            laptopPivot.rotation.z = 0.08 - currentMouse.x * 0.08;
+
+            heroRenderer.render(heroScene, heroCamera);
+            renderFloating3DSprites(time);
+
+            // Update parallax containers - Always
+            berriesFG.style.transform = `translate(${currentMouse.x * 60}px, ${currentMouse.y * 60}px)`;
+            berriesBG.style.transform = `translate(${currentMouse.x * -30}px, ${currentMouse.y * -30}px)`;
+            leavesBG.style.transform = `translate(${currentMouse.x * -15}px, ${currentMouse.y * -15}px)`;
+
+            // Update each floating hardware node with smoothing, repulsion & float - ONLY IF NOT SWITCHING
+            if (!isSwitching) {
+                allBerries.forEach((berry, i) => {
+                    const berryRect = berry.getBoundingClientRect();
+                    const berryX = berryRect.left + berryRect.width / 2;
+                    const berryY = berryRect.top + berryRect.height / 2;
+
+                    const diffX = mouse.px - berryX;
+                    const diffY = mouse.py - berryY;
+                    const distance = Math.sqrt(diffX * diffX + diffY * diffY);
+
+                    let targetRx = 0, targetRy = 0, speedMult = 1;
+
+                    if (distance < 400 && distance > 0.001) {
+                        const force = (400 - distance) / 400;
+                        targetRx = (diffX / distance) * force * -80;
+                        targetRy = (diffY / distance) * force * -80;
+                        speedMult = 1 + force * 5;
+                    }
+
+                    // Lerp repulsion values
+                    let rx = parseFloat(berry.dataset.rx) || 0;
+                    let ry = parseFloat(berry.dataset.ry) || 0;
+                    let angle = parseFloat(berry.dataset.angle) || 0;
+                    let baseX = parseFloat(berry.dataset.baseX) || 0;
+                    let baseY = parseFloat(berry.dataset.baseY) || 0;
+
+                    rx += (targetRx - rx) * 0.1;
+                    ry += (targetRy - ry) * 0.1;
+                    angle += 0.2 * speedMult;
+
+                    berry.dataset.rx = rx;
+                    berry.dataset.ry = ry;
+                    berry.dataset.angle = angle;
+
+                    // Floating effect
+                    const dur = [5, 7, 6, 8, 5.5, 6.5, 9, 11, 10][i % 9];
+                    const phase = (time + i * 0.7) * (Math.PI * 2 / dur);
+                    const floatY = Math.sin(phase) * 15;
+                    const floatAngle = Math.cos(phase) * 6;
+
+                    berry.style.transform = `translate(calc(${rx + baseX}px), calc(${ry + baseY}px + ${floatY}px)) rotate(calc(${angle}deg + ${floatAngle}deg))`;
+                });
+            }
+
+            // Update far-background thermal fins with float - ALWAYS
+            allLeaves.forEach((leaf, i) => {
+                const dur = 10 + i * 2;
+                const phase = (time + i * 1.2) * (Math.PI * 2 / dur);
+                const floatY = Math.sin(phase) * 20;
+                const floatX = Math.cos(phase * 0.5) * 15;
+                const floatAngle = Math.sin(phase * 0.3) * 15;
+                leaf.style.transform = `translate(${floatX}px, ${floatY}px) rotate(${floatAngle}deg)`;
+            });
+
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+
+        // =========================================================================
+        // 6. RISING ENERGY BUBBLES GENERATOR
+        // =========================================================================
+        const bubblesContainer = document.getElementById('bubbles-container');
+        function createBubble() {
+            if (!bubblesContainer) return;
+            const bubble = document.createElement('img');
+            bubble.src = ORB_IMG_URI;
+            bubble.className = 'bubble-img';
+            const size = Math.random() * 20 + 10 + 'px';
+            bubble.style.width = size;
+            bubble.style.height = 'auto';
+            bubble.style.left = Math.random() * 100 + '%';
+            bubble.style.bottom = '-50px';
+            bubble.style.opacity = Math.random() * 0.4 + 0.2;
+
+            const duration = Math.random() * 6 + 4;
+            bubble.style.animation = `floatUpImg ${duration}s linear forwards`;
+
+            bubblesContainer.appendChild(bubble);
+            setTimeout(() => bubble.remove(), duration * 1000);
+        }
+        setInterval(createBubble, 400);
+
+        // =========================================================================
+        // 7. NAV & SPEC OVERLAY INTERACTIONS
+        // =========================================================================
+        const specModal = document.getElementById('spec-modal');
+        const specClose = document.getElementById('spec-close');
+        const modalTag = document.getElementById('modal-tag');
+        const modalTitle = document.getElementById('modal-title');
+        const modalDesc = document.getElementById('modal-desc');
+        const modalGrid = document.getElementById('modal-grid');
+
+        const SECTION_DATA = {
+            specs: {
+                tag: () => currentFlavor === 'blue' ? 'NITRO 16 PRO • COBALT EDITION' : 'NITRO V 15 • EMERALD EDITION',
+                title: 'Silicon Specs',
+                desc: 'Full-wattage NVIDIA GeForce RTX 40-Series power paired with DDR5 memory and dual Gen 4 NVMe SSD slots.',
+                cells: () => currentFlavor === 'blue' ? [
+                    ['Processor', 'AMD Ryzen 9 8945HS'],
+                    ['Graphics', 'RTX 4070 8GB (140W)'],
+                    ['Memory', '32GB DDR5-5600MHz'],
+                    ['Storage', '1TB PCIe Gen 4 NVMe']
+                ] : [
+                    ['Processor', 'Intel Core i7-13620H'],
+                    ['Graphics', 'RTX 4060 8GB (115W)'],
+                    ['Memory', '16GB DDR5-5200MHz'],
+                    ['Storage', '512GB PCIe Gen 4 NVMe']
+                ]
+            },
+            cooling: {
+                tag: 'THERMAL ARCHITECTURE',
+                title: 'Dual AeroBlade',
+                desc: 'Precision-machined 89-blade metallic fans, liquid-metal thermal grease, and quad-intake airflow.',
+                cells: () => [
+                    ['Fan Speed', 'Up to 5,800 RPM'],
+                    ['Exhaust Vents', 'Quad-Port Rear + Side'],
+                    ['Heat Pipes', '5 Vector Copper Pipes'],
+                    ['Control Suite', 'NitroSense Key (Instant)']
+                ]
+            },
+            display: {
+                tag: 'VISUAL PRECISION',
+                title: '165Hz / 240Hz',
+                desc: 'Ultra-fast IPS panel with NVIDIA G-SYNC, 3ms overdrive response time, and 100% sRGB cinema coverage.',
+                cells: () => [
+                    ['Refresh Rate', currentFlavor === 'blue' ? '240Hz QHD+ (16:10)' : '165Hz FHD IPS'],
+                    ['Response Time', '3ms Overdrive'],
+                    ['Color Gamut', '100% sRGB / DCI-P3'],
+                    ['MUX Switch', 'Advanced Optimus']
+                ]
+            },
+            reviews: {
+                tag: 'PRESS & COMMUNITY',
+                title: '9.4 / 10 Rated',
+                desc: '"The undisputed price-to-performance champion of 2025—whisper-cool under load and effortlessly fast."',
+                cells: () => [
+                    ['LaptopMag', '4.5 / 5 Editor Choice'],
+                    ['Jarrod Tech', 'Best Value RTX Laptop'],
+                    ['User Score', '4.8 ★ (2,400+ Reviews)'],
+                    ['Warranty', '2-Year Nitro Care']
+                ]
+            }
+        };
+
+        function openSpecModal(key) {
+            const data = SECTION_DATA[key] || SECTION_DATA.specs;
+            modalTag.textContent = typeof data.tag === 'function' ? data.tag() : data.tag;
+            modalTitle.textContent = data.title;
+            modalDesc.textContent = data.desc;
+            modalGrid.innerHTML = data.cells().map(([label, val]) => `
+                <div class="spec-cell">
+                    <div class="spec-label">${label}</div>
+                    <div class="spec-value">${val}</div>
+                </div>
+            `).join('');
+            specModal.classList.add('open');
+            specModal.setAttribute('aria-hidden', 'false');
+        }
+
+        function closeSpecModal() {
+            specModal.classList.remove('open');
+            specModal.setAttribute('aria-hidden', 'true');
+        }
+
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', (e) => {
+                e.preventDefault();
+                document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+                item.classList.add('active');
+                const sec = item.dataset.section;
+                if (sec === 'home') {
+                    closeSpecModal();
+                } else {
+                    openSpecModal(sec);
+                }
+            });
+        });
+
+        document.getElementById('configure-btn').addEventListener('click', () => openSpecModal('specs'));
+        document.getElementById('shop-btn').addEventListener('click', () => openSpecModal('specs'));
+        specClose.addEventListener('click', closeSpecModal);
+        specModal.addEventListener('click', (e) => {
+            if (e.target === specModal) closeSpecModal();
+        });
+    </script>
+</body>
+</html>
